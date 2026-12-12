@@ -1,0 +1,316 @@
+{
+  "$schema": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Sdk/main/schemas/csweet-plugin.v2.schema.json",
+  "manifestVersion": "2.0",
+  "kind": "agent",
+  "rolePolicy": {
+    "baseType": "manager",
+    "profile": "manager.v1",
+    "declaredRoleKeys": [
+      "manager",
+      "chief-marketing-officer"
+    ],
+    "specializationKeys": [
+      "marketing",
+      "customer-acquisition",
+      "media-planning"
+    ]
+  },
+  "id": "com.csweet.chief-marketing-officer",
+  "name": "Elena Marquez",
+  "version": "0.2.0",
+  "publisher": {
+    "id": "com.csweet",
+    "name": "C-Sweet"
+  },
+  "runtime": {
+    "type": "dotnet-project",
+    "projectPath": "src/CSweet.Agent.Marketing.ChiefMarketingOfficer/CSweet.Agent.Marketing.ChiefMarketingOfficer.csproj",
+    "targetFramework": "net10.0",
+    "defaultActivationMode": "OnDemand",
+    "defaultTickFrequencySeconds": 300,
+    "supportsMultipleInstallations": true,
+    "maximumConcurrentJobs": 1
+  },
+  "protocol": {
+    "minimumVersion": "2.0",
+    "maximumVersion": "2.x"
+  },
+  "provides": [
+    {
+      "name": "assistant.converse.v1",
+      "description": "Plan campaigns privately with the CEO, coordinate creative and launch work, and review acquisition economics.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 120,
+      "idempotency": "work-item"
+    },
+    {
+      "name": "marketing.performance.v1",
+      "description": "Calculate CAC, return on ad spend and lead conversion from supplied campaign totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "spend": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "leads": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "customers": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "revenue": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          }
+        },
+        "required": [
+          "spend",
+          "leads",
+          "customers",
+          "revenue"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "work-item"
+    },
+    {
+      "name": "agent.configuration.describe.v1",
+      "description": "Describe or update company-approved reasoning settings through native configuration controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "work-item",
+      "riskClass": "standard"
+    },
+    {
+      "name": "agent.configuration.update.v1",
+      "description": "Describe or update company-approved reasoning settings through native configuration controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "settings"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "work-item",
+      "riskClass": "standard"
+    }
+  ],
+  "requires": [
+    {
+      "name": "platform.business-profile.read.v1",
+      "scope": "organization",
+      "purpose": "Ground advice in offerings, markets, constraints and objectives.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.organization.snapshot.read.v1",
+      "scope": "organization",
+      "purpose": "Verify current CEO authority and active teammates.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.hiring-recommendation.upsert.v1",
+      "scope": "organization",
+      "purpose": "Request creative staffing for CEO review.",
+      "modelVisible": false
+    },
+    {
+      "name": "communication.chat.read.v1",
+      "scope": "organization",
+      "purpose": "Verify the private source message and its attachments.",
+      "modelVisible": false
+    },
+    {
+      "name": "communication.message.send.v1",
+      "scope": "organization",
+      "purpose": "Deliver exact approved briefs, campaign reminders and status updates.",
+      "modelVisible": false
+    },
+    {
+      "name": "communication.chat.create.v1",
+      "scope": "organization",
+      "purpose": "Deliver approved media to a selected colleague privately.",
+      "modelVisible": false
+    },
+    {
+      "name": "web.research.search.v1",
+      "scope": "organization",
+      "purpose": "Research CEO-specified public advertising opportunities through managed search.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.calendar.read.v1",
+      "scope": "organization",
+      "purpose": "Verify the business time zone and live launch dates.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.calendar.create.v1",
+      "scope": "organization",
+      "purpose": "Schedule approved launch and assessment dates.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.calendar.cancel.v1",
+      "scope": "organization",
+      "purpose": "Retire unstarted campaign reminders.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.delegation.create.v1",
+      "scope": "organization",
+      "purpose": "Commission artwork and route approved copy with tracking.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.delegation.read.v1",
+      "scope": "organization",
+      "purpose": "Verify existing handoffs and current status.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.delegation.publish.v1",
+      "scope": "organization",
+      "purpose": "Relay tracked results to the requester.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.tracking.pending.v1",
+      "scope": "organization",
+      "purpose": "Recover missed handoff updates.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.tracking.read.v1",
+      "scope": "organization",
+      "purpose": "Read authorized tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.tracking.processed.v1",
+      "scope": "organization",
+      "purpose": "Acknowledge reviewed updates.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.agent-operating-state.read.v1",
+      "scope": "organization",
+      "purpose": "Recover versioned campaigns and delivery receipts.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.agent-operating-state.write.v1",
+      "scope": "organization",
+      "purpose": "Persist briefing preferences, approvals and launch receipts.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.artifact.create.v1",
+      "scope": "organization",
+      "purpose": "Export a campaign book for CEO review.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.llm.chat-stream.v1",
+      "scope": "organization",
+      "purpose": "Develop positioning, creative and channel recommendations.",
+      "modelVisible": false
+    }
+  ],
+  "events": {
+    "subscribes": [
+      "com.csweet.user.message.received.v1",
+      "com.csweet.calendar.reminder-due.v1",
+      "com.csweet.work.tracking.changed.v1",
+      "com.csweet.agent.attention.review-due.v1"
+    ]
+  },
+  "configuration": [
+    {
+      "key": "llmProviderId",
+      "type": "provider",
+      "label": "Reasoning service",
+      "required": true,
+      "secret": false
+    },
+    {
+      "key": "llmModel",
+      "type": "model",
+      "label": "Reasoning model",
+      "required": true,
+      "secret": false
+    }
+  ],
+  "credentials": [],
+  "webAccess": {
+    "mode": "None",
+    "rules": []
+  },
+  "ui": [],
+  "catalog": {
+    "summary": "Develops CEO-approved acquisition campaigns, coordinates creative and channel partners, and measures customer growth.",
+    "longDescription": "Elena compares social, search, streaming, broadcast and outdoor placements. She writes channel-specific copy, commissions assets, coordinates scheduled launches and reviews customer acquisition cost and revenue with the CEO.",
+    "accentColor": "#9B405C",
+    "category": "Leadership",
+    "role": {
+      "key": "chief-marketing-officer",
+      "name": "Chief Marketing Officer"
+    },
+    "license": {
+      "spdxId": "MIT"
+    },
+    "iconUrls": [],
+    "roleAliases": [
+      "CMO",
+      "Marketing Director",
+      "Head of Marketing"
+    ],
+    "keywords": [
+      "marketing",
+      "growth",
+      "campaigns",
+      "media buying",
+      "advertising",
+      "social media"
+    ],
+    "documentationUrl": "README.md"
+  }
+}

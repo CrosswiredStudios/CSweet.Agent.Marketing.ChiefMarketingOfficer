@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Version>0.2.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../../csweet-plugin.json" Link="csweet-plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="CSweet.Agent.SDK" Version="5.55.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CSweet.Agent.Marketing.ChiefMarketingOfficer.Tests" />
+  </ItemGroup>
+</Project>

@@ -399,3 +399,8 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Track versioned agent release notes while ignoring build outputs.
+!/releases/
+/releases/*
+!/releases/*.md
