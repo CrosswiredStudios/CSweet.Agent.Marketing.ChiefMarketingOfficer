@@ -7,7 +7,7 @@ namespace CSweet.Agent.Marketing.ChiefMarketingOfficer;
 
 public sealed partial class MarketingOfficer : CSweetAgentBase
 {
-    public const string AgentVersion = "0.2.0";
+    public const string AgentVersion = "0.2.1";
     public const string Performance = "marketing.performance.v1";
     public override string AgentId => "com.csweet.chief-marketing-officer";
     public override string Version => AgentVersion;

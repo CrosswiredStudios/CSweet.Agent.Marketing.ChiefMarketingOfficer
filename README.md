@@ -76,6 +76,6 @@ dotnet test -c Release --filter "Category=AgentHarness"
 dotnet run --project src/CSweet.Agent.Marketing.ChiefMarketingOfficer -c Release -- --self-test
 ```
 
-For the optional two-agent journey, pass `-p:ArtistAssembly=<absolute path to CSweet.Agent.GenerativeArtist.dll>` to the test command. The fixture uses a separately built Generative Artist 0.3.0 and scripted model and media services. For the optional live synthetic plan test set `CSWEET_TEST_MODEL_URL` (OpenAI-compatible base including `/v1`), `CSWEET_TEST_MODEL_MODEL`, and optionally `CSWEET_TEST_MODEL_API_KEY_VARIABLE` to the name of a credential variable. No real account actions run in tests.
+For the optional two-agent journey, pass `-p:ArtistAssembly=<absolute path to CSweet.Agent.GenerativeArtist.ComfyUI.dll>` to the test command. The fixture uses a separately built Generative Artist ComfyUI 1.3.0 with scripted model and media services. The legacy 0.3.0 assembly `CSweet.Agent.GenerativeArtist.dll` is also supported. For the optional live synthetic plan test set `CSWEET_TEST_MODEL_URL` (OpenAI-compatible base including `/v1`), `CSWEET_TEST_MODEL_MODEL`, and optionally `CSWEET_TEST_MODEL_API_KEY_VARIABLE` to the name of a credential variable. No real account actions run in tests.
 
 The release workflow tests the solution, publishes a framework-dependent Linux x64 executable and verifies a versioned .csab and SHA-256 file. Local builds are for verification. Review the workflow before pushing to main, where a version change triggers release publication.

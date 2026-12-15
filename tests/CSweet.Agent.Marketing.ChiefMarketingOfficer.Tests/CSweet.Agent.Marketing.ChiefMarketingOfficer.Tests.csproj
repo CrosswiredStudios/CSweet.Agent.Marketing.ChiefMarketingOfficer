@@ -15,10 +15,12 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <PropertyGroup Condition="'$(ArtistAssembly)' != ''">
+    <ArtistAssemblyName>$([System.IO.Path]::GetFileNameWithoutExtension('$(ArtistAssembly)'))</ArtistAssemblyName>
     <DefineConstants>$(DefineConstants);ARTIST_JOURNEY</DefineConstants>
+    <DefineConstants Condition="'$(ArtistAssemblyName)' == 'CSweet.Agent.GenerativeArtist.ComfyUI'">$(DefineConstants);ARTIST_COMFYUI</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(ArtistAssembly)' != ''">
-    <Reference Include="CSweet.Agent.GenerativeArtist" HintPath="$(ArtistAssembly)" />
+    <Reference Include="$(ArtistAssemblyName)" HintPath="$(ArtistAssembly)" />
   </ItemGroup>
 </Project>
 

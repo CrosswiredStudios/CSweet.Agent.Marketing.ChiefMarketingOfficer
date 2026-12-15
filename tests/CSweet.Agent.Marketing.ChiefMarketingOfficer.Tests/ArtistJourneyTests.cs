@@ -1,6 +1,10 @@
 #if ARTIST_JOURNEY
 using System.Text.Json;
+#if ARTIST_COMFYUI
+using CSweet.Agent.GenerativeArtist.ComfyUI;
+#else
 using CSweet.Agent.GenerativeArtist;
+#endif
 using CSweet.Agent.SDK;
 using CSweet.Agent.Testing;
 using CSweet.WorkManagement.Contracts;
@@ -11,6 +15,7 @@ public partial class CampaignJourneyTests
 {
     // Optional compatibility test against a separately built package. No agent is installed.
     [Fact]
+    [Trait("Category", "AgentHarness")]
     public async Task Actual_marketing_brief_reaches_artist_once_across_restart()
     {
         await Chat(Plan,start);
@@ -37,13 +42,13 @@ public partial class CampaignJourneyTests
             var classify = system.Contains("Classify the current outer request", StringComparison.Ordinal);
             if (!classify) Assert.Contains("portrait image of two coffee cups",q.GetProperty("messages")[1].GetProperty("text").GetString());
             var text = classify ? """{"kind":"Other"}""" :
-                """{"action":"image","prompt":"Two coffee cups in a portrait composition","negativePrompt":"","reply":""}""";
+                """{"action":"image","prompt":"Two coffee cups in a portrait composition","negativePrompt":"","reply":"","technique":""}""";
             return Task.FromResult(JsonSerializer.SerializeToElement(new { text, role="assistant" }));
         });
         runtime.RegisterCapability<ReadMediaJobRequest,MediaJob[]>(PlatformCapabilities.MediaJobRead,(_,_) => Task.FromResult(jobs.ToArray()));
         runtime.RegisterCapability<ReadMediaProviderCatalogRequest,MediaProviderSummary[]>(PlatformCapabilities.MediaProviderCatalogRead,
             (q,_) => Task.FromResult(new MediaProviderSummary[] {
-                new(provider,"test","1",[q.OperationTypeKeys!.Single()],JsonSerializer.SerializeToElement(new {}),true)
+                new(provider,"test","1",[q.OperationTypeKeys!.Single()],JsonSerializer.SerializeToElement(new Dictionary<string,object> { ["media.production.v1"] = new {} }),true)
                     { Operations = [new(operation,"test",q.OperationTypeKeys!.Single(),true)] } }));
         runtime.RegisterCapability<RequestMediaJobRequest,MediaJob>(PlatformCapabilities.MediaJobRequest,(q,_) =>
         {
@@ -72,9 +77,12 @@ public partial class CampaignJourneyTests
         Assert.Equal("Active",delegation.Status);
         var input = new CommunicationMessageReceivedEvent(provider,directRoom.ToString(),self.ToString(),
             delegation.Instruction,null,Guid.NewGuid(),1,message);
-        await first.DeliverEventAsync(CommunicationEvents.MessageReceived,input,message);
-        await (await Artist()).DeliverEventAsync(CommunicationEvents.MessageReceived,input,message);
-        Assert.Single(jobs);
+        var sent = await first.DeliverEventAsync(CommunicationEvents.MessageReceived,input,message);
+        Assert.True(sent.Succeeded,sent.Error);
+        var accepted = Assert.Single(jobs);
+        var replay = await (await Artist()).DeliverEventAsync(CommunicationEvents.MessageReceived,input,message);
+        Assert.True(replay.Succeeded,replay.Error);
+        Assert.Equal(accepted.Id,Assert.Single(jobs).Id);
     }
 }
 #endif
